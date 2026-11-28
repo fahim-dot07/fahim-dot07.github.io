@@ -1,1 +1,41 @@
-
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <style>
+      input {
+        max-width:40px;
+      }
+      </style>
+    <script>
+      function solve(){
+        const expression=document.getElementById("given_expression");  
+        const output=document.getElementById("output");
+        const a=document.getElementById("co_of_x_square").value;
+        const b=document.getElementById("co_of_x").value;
+        const c=document.getElementById("constant").value;
+        expression.innerHTML="Given equation:<br>"+a+"x<sup>2</sup>+"+b+"x+"+c+"=0";
+        const x1=(-b+Math.sqrt(Math.pow(b,2)-4*a*c))/(2*a);
+        const x2=(-b-Math.sqrt(Math.pow(b,2)-4*a*c))/(2*a);
+        output.innerHTML="The value of x1 is:"+x1+"<br>The value of x2 is:"+x2;
+      }
+    </script>
+  </head>
+  <body>
+    Input in the following gaps:<br>
+    <input type="number"
+      id="co_of_x_square"
+      placeholder="a">x<sup>2</sup>+
+    <input type="number"
+      id="co_of_x"
+      placeholder="b" >x+
+    <input type="number"
+      id="constant"
+      placeholder="c">=0<br><br>
+    <button onclick="solve()">
+      Solve
+    </button><br>
+    <div id="given_expression"></div><br>
+    <div id="output"></div>
+    
+  </body>
+</html>
